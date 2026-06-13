@@ -1,0 +1,39 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: llm-gateway
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: gateway-config
+  namespace: llm-gateway
+data:
+  ENVIRONMENT: "production"
+  LOG_LEVEL: "INFO"
+  REDIS_URL: "redis://redis:6379/0"
+  GROQ_BASE_URL: "https://api.groq.com/openai/v1"
+  CACHE_ENABLED: "true"
+  EMBEDDING_MODEL: "sentence-transformers/all-MiniLM-L6-v2"
+  EMBEDDING_DIM: "384"
+  CACHE_SIMILARITY_THRESHOLD: "0.92"
+  CACHE_TTL_S: "3600"
+  CACHE_MAX_ENTRIES: "100000"
+  FAISS_INDEX_PATH: "/data/faiss/index.bin"
+  BATCH_MAX_SIZE: "32"
+  BATCH_MAX_DELAY_MS: "8"
+  DEFAULT_RATE_RPS: "5"
+  DEFAULT_RATE_BURST: "20"
+  DEFAULT_DAILY_TOKEN_QUOTA: "2000000"
+  LATENCY_EWMA_ALPHA: "0.3"
+  DEFAULT_TIER: "balanced"
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: gateway-secret
+  namespace: llm-gateway
+type: Opaque
+stringData:
+  # Replace before applying, or use: kubectl create secret generic gateway-secret ...
+  GROQ_API_KEY: "gsk_replace_me"
